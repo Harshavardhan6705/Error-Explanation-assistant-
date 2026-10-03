@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Error Explanation Assistant</title>
+  <meta name="description" content="Error Explanation Assistant: run your code, see its real output, and understand errors with clear, beginner-friendly explanations.">
+  <meta name="theme-color" content="#0b0f17">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try { var t = localStorage.getItem('eea-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Error Explanation Assistant — Home">
+        <span class="brand-mark"><i data-icon="sparkles"></i></span>
+        <span class="brand-name">Error Explanation Assistant</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html" data-nav="home"><i data-icon="home"></i>Home</a>
+        <a href="program.html" data-nav="program"><i data-icon="code"></i>Program</a>
+        <a href="about.html" data-nav="about"><i data-icon="info"></i>About</a>
+      </nav>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <!-- Hero -->
+    <section class="landing-hero">
+      <div class="landing-copy">
+        <h1>Error Explanation <span class="grad-text">Assistant</span></h1>
+        <p class="lead">Understand your program output and errors with clear, beginner-friendly explanations.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="program.html"><i data-icon="play"></i>Start Programming</a>
+          <a class="btn" href="about.html"><i data-icon="info"></i>Learn more</a>
+        </div>
+      </div>
+      <div class="hero-demo" aria-hidden="true">
+        <div class="demo-window">
+          <div class="demo-bar"><span class="term-dots"><i></i><i></i><i></i></span>main.py</div>
+          <pre class="demo-code"><span class="tk-k">print</span>(name)</pre>
+        </div>
+        <div class="demo-result">
+          <div class="demo-row err"><i data-icon="error"></i><strong>Program Error</strong><span>NameError</span></div>
+          <div class="demo-line"><b>Where</b> Line 1</div>
+          <div class="demo-line"><b>What happened</b> The program used <code>name</code> before it was created.</div>
+          <div class="demo-line"><b>How to fix it</b> Define the variable first.</div>
+          <pre class="demo-fix"><span class="add">+ name = "Alex"</span>
+  <span class="tk-k">print</span>(name)</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- About this project -->
+    <section class="section" aria-labelledby="aboutTitle">
+      <div class="split">
+        <div class="section-head">
+          <span class="kicker">About This Project</span>
+          <h2 id="aboutTitle">Learn from your code, not just fix it</h2>
+        </div>
+        <div class="prose reveal">
+          <p>This project helps <strong>students and beginner programmers</strong> understand what their code is really doing. You write a program, run it, and immediately see its <strong>actual output</strong>.</p>
+          <p>When something goes wrong, the assistant shows the real error message and explains it step by step: <strong>what happened</strong>, <strong>where</strong> it happened, <strong>why</strong> it happened and <strong>how to correct it</strong> — together with corrected code and a simple example.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What can it do -->
+    <section class="section" aria-labelledby="featuresTitle">
+      <div class="section-head">
+        <span class="kicker">What Can It Do?</span>
+        <h2 id="featuresTitle">Everything you need to understand a program</h2>
+      </div>
+      <ul class="feature-list">
+        <li class="reveal"><span class="fi"><i data-icon="code"></i></span>Write or paste code</li>
+        <li class="reveal"><span class="fi"><i data-icon="layers"></i></span>Select a programming language</li>
+        <li class="reveal"><span class="fi"><i data-icon="play"></i></span>Run the program</li>
+        <li class="reveal"><span class="fi"><i data-icon="terminal"></i></span>View the actual program output</li>
+        <li class="reveal"><span class="fi c-err"><i data-icon="bug"></i></span>Detect program errors</li>
+        <li class="reveal"><span class="fi"><i data-icon="what"></i></span>Explain errors in simple language</li>
+        <li class="reveal"><span class="fi c-info"><i data-icon="where"></i></span>Show where the error occurred</li>
+        <li class="reveal"><span class="fi c-warn"><i data-icon="why"></i></span>Explain why the error occurred</li>
+        <li class="reveal"><span class="fi c-ok"><i data-icon="how"></i></span>Provide a solution</li>
+        <li class="reveal"><span class="fi c-ok"><i data-icon="wand"></i></span>Provide corrected code</li>
+        <li class="reveal"><span class="fi"><i data-icon="cap"></i></span>Help beginners understand programming mistakes</li>
+        <li class="reveal"><span class="fi c-info"><i data-icon="shield"></i></span>Run code safely in a sandbox</li>
+      </ul>
+    </section>
+
+    <!-- Languages -->
+    <section class="section" aria-labelledby="langsTitle">
+      <div class="section-head">
+        <span class="kicker">Supported Programs / Languages</span>
+        <h2 id="langsTitle">Six languages, one assistant</h2>
+      </div>
+      <div class="grid grid-3">
+        <a class="card lang-tile reveal" href="program.html?lang=python"><span class="lang-logo" style="background:#3776ab">Py</span><div><h3>Python</h3><p>Run Python programs and understand their output and errors.</p></div></a>
+        <a class="card lang-tile reveal" href="program.html?lang=java"><span class="lang-logo" style="background:#e76f00">Jv</span><div><h3>Java</h3><p>Run Java programs and analyze compilation and runtime errors.</p></div></a>
+        <a class="card lang-tile reveal" href="program.html?lang=cpp"><span class="lang-logo" style="background:#00599c">C++</span><div><h3>C++</h3><p>Run C++ programs and view their output or compiler errors.</p></div></a>
+        <a class="card lang-tile reveal" href="program.html?lang=javascript"><span class="lang-logo" style="background:#c9a800">JS</span><div><h3>JavaScript</h3><p>Run JavaScript programs and view console output and errors.</p></div></a>
+        <a class="card lang-tile reveal" href="program.html?lang=html"><span class="lang-logo" style="background:#e34f26">&lt;/&gt;</span><div><h3>HTML</h3><p>Render HTML and view the resulting page.</p></div></a>
+        <a class="card lang-tile reveal" href="program.html?lang=css"><span class="lang-logo" style="background:#663399">{}</span><div><h3>CSS</h3><p>Preview CSS styling together with HTML.</p></div></a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta reveal">
+        <div><h2>Ready to run your first program?</h2><p>Write your code, press Run, and understand the result.</p></div>
+        <a class="btn" href="program.html"><i data-icon="arrow"></i>Start Programming</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Error Explanation Assistant</span>
+      <span><a href="program.html">Program</a> · <a href="about.html">About</a></span>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <a href="index.html" data-nav="home"><i data-icon="home"></i>Home</a>
+    <a href="program.html" data-nav="program"><i data-icon="code"></i>Program</a>
+    <a href="about.html" data-nav="about"><i data-icon="info"></i>About</a>
+  </nav>
+
+  <script src="assets/js/common.js"></script>
+</body>
+</html>

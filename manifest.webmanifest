@@ -1,0 +1,16 @@
+{
+  "name": "Error Explanation Assistant",
+  "short_name": "Error Assistant",
+  "description": "Run your code, see its real output, and understand errors with beginner-friendly explanations.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0f17",
+  "theme_color": "#0b0f17",
+  "categories": ["education", "developer", "productivity"],
+  "icons": [
+    { "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "assets/img/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

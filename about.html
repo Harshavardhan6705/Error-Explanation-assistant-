@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>About — Error Explanation Assistant</title>
+  <meta name="description" content="What the Error Explanation Assistant is, why it was created, who it is for, how it works and the technology behind it.">
+  <meta name="theme-color" content="#0b0f17">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try { var t = localStorage.getItem('eea-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Error Explanation Assistant — Home">
+        <span class="brand-mark"><i data-icon="sparkles"></i></span>
+        <span class="brand-name">Error Explanation Assistant</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html" data-nav="home"><i data-icon="home"></i>Home</a>
+        <a href="program.html" data-nav="program"><i data-icon="code"></i>Program</a>
+        <a href="about.html" data-nav="about"><i data-icon="info"></i>About</a>
+      </nav>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="page-head">
+      <h1>About</h1>
+      <p>The story, purpose and technology behind the Error Explanation Assistant.</p>
+    </section>
+
+    <!-- What is it -->
+    <section class="section" aria-labelledby="whatTitle">
+      <div class="split">
+        <div class="section-head">
+          <span class="kicker">What is it?</span>
+          <h2 id="whatTitle">What is the Error Explanation Assistant?</h2>
+        </div>
+        <div class="prose reveal">
+          <p>The Error Explanation Assistant is a learning tool for programming. You choose a language, write or upload a program, and <strong>run it</strong>. If the program works, you see its <strong>real output</strong>. If it fails, you see the real error message followed by a clear explanation of what went wrong and how to fix it.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why / who -->
+    <section class="section" aria-labelledby="whyTitle">
+      <div class="grid grid-2">
+        <div class="card reveal">
+          <div class="card-icon c-warn"><i data-icon="why"></i></div>
+          <h3 id="whyTitle">Why was it created?</h3>
+          <p>Error messages like <code>SyntaxError: invalid syntax</code> or <code>error: ';' expected</code> are short and full of jargon. Beginners often know <em>that</em> something is wrong, but not <em>what</em> or <em>why</em>. This project turns those messages into explanations a beginner can follow — so they fix the error and understand the rule behind it.</p>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon c-info"><i data-icon="user"></i></div>
+          <h3>Who is it useful for?</h3>
+          <p>Students taking their first programming course, self-taught beginners, teachers who want a quick way to show why code fails, and anyone switching to a new language who keeps meeting unfamiliar errors.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section" aria-labelledby="howTitle">
+      <div class="section-head">
+        <span class="kicker">How it works</span>
+        <h2 id="howTitle">From your code to an explanation</h2>
+      </div>
+      <div class="pipeline">
+        <div class="pipe-step reveal"><span class="pn">1</span><div><h4>Write</h4><p>Type, paste or open a file and choose its language on the Program page.</p></div></div>
+        <div class="pipe-step reveal"><span class="pn">2</span><div><h4>Run</h4><p>The program is really executed in an isolated sandbox with time, memory and output limits.</p></div></div>
+        <div class="pipe-step reveal"><span class="pn">3</span><div><h4>Output</h4><p>If it succeeds you see the exact output (or a note that it printed nothing).</p></div></div>
+        <div class="pipe-step reveal"><span class="pn">4</span><div><h4>Read the error</h4><p>If it fails, the real error is parsed: its type, message and line.</p></div></div>
+        <div class="pipe-step reveal"><span class="pn">5</span><div><h4>Explain</h4><p>The error is explained step by step, with corrected code and a simple example.</p></div></div>
+      </div>
+    </section>
+
+    <!-- Languages -->
+    <section class="section" aria-labelledby="langTitle">
+      <div class="section-head">
+        <span class="kicker">Supported languages</span>
+        <h2 id="langTitle">How each language is handled</h2>
+      </div>
+      <div class="grid grid-3">
+        <div class="card lang-tile reveal"><span class="lang-logo" style="background:#3776ab">Py</span><div><h3>Python</h3><p>Real CPython (Pyodide) runs in your browser. <code>input()</code> reads from the Program input box.</p></div></div>
+        <div class="card lang-tile reveal"><span class="lang-logo" style="background:#e76f00">Jv</span><div><h3>Java</h3><p>The real <code>javac</code> compiler and a Java 8 JVM (CheerpJ) run in your browser. <code>Scanner</code> reads the Program input.</p></div></div>
+        <div class="card lang-tile reveal"><span class="lang-logo" style="background:#00599c">C++</span><div><h3>C++</h3><p>Compiled by Clang on the server and run as an isolated WebAssembly program. <code>cin</code> reads the Program input.</p></div></div>
+        <div class="card lang-tile reveal"><span class="lang-logo" style="background:#c9a800">JS</span><div><h3>JavaScript</h3><p>Runs in a separate Web Worker. <code>console.log</code>, <code>console.error</code> and errors are captured.</p></div></div>
+        <div class="card lang-tile reveal"><span class="lang-logo" style="background:#e34f26">&lt;/&gt;</span><div><h3>HTML</h3><p>Rendered in a sandboxed preview. Page scripts cannot touch the assistant, and their errors are explained.</p></div></div>
+        <div class="card lang-tile reveal"><span class="lang-logo" style="background:#663399">{}</span><div><h3>CSS</h3><p>Applied to an editable HTML preview, so you can see exactly what your styles produce.</p></div></div>
+      </div>
+    </section>
+
+    <!-- Explanation approach -->
+    <section class="section" aria-labelledby="approachTitle">
+      <div class="anatomy">
+        <div>
+          <div class="section-head">
+            <span class="kicker">Error explanation approach</span>
+            <h2 id="approachTitle">Every error answers the same questions</h2>
+            <p>The explanation is built from the <strong>actual error</strong> that occurred. The assistant also reads your code (static analysis) to find the exact cause and a safe fix, but it never pretends a program worked without running it.</p>
+          </div>
+          <ol class="anatomy-list">
+            <li class="reveal"><span class="ex-icon" style="background:var(--error-soft);color:var(--error)"><i data-icon="bug"></i></span><div><h4>Error type &amp; message</h4><p>The real error, exactly as the language reported it.</p></div></li>
+            <li class="reveal"><span class="ex-icon" style="background:var(--info-soft);color:var(--info)"><i data-icon="where"></i></span><div><h4>Where</h4><p>The line (and column) where it happened — click to jump there.</p></div></li>
+            <li class="reveal"><span class="ex-icon" style="background:var(--accent-soft);color:var(--accent)"><i data-icon="what"></i></span><div><h4>What happened &amp; why</h4><p>In plain words, plus the rule of the language behind it.</p></div></li>
+            <li class="reveal"><span class="ex-icon" style="background:var(--success-soft);color:var(--success)"><i data-icon="how"></i></span><div><h4>How to fix it</h4><p>A practical fix, the corrected program, and a simple example.</p></div></li>
+          </ol>
+        </div>
+        <div class="grid">
+          <div class="card etype reveal"><span class="tag" style="background:var(--error-soft);color:var(--error)">Syntax / compilation</span><p>The code breaks the grammar or type rules, so the program cannot start.</p><pre class="mini-code">int x = 5<span class="err">   ← ';' expected</span></pre></div>
+          <div class="card etype reveal"><span class="tag" style="background:var(--error-soft);color:var(--error)">Runtime error</span><p>The program starts but something impossible happens while it runs.</p><pre class="mini-code">print(10 / 0)<span class="err">  ← ZeroDivisionError</span></pre></div>
+          <div class="card etype reveal"><span class="tag" style="background:var(--warning-soft);color:var(--warning)">Logical problems</span><p>It runs but gives the wrong result — shown as suggestions after a successful run.</p><pre class="mini-code">double avg = 7 / 2;<span class="err">  ← 3.0, not 3.5</span></pre></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technology -->
+    <section class="section" aria-labelledby="techTitle">
+      <div class="section-head">
+        <span class="kicker">Technologies used</span>
+        <h2 id="techTitle">How it is built</h2>
+      </div>
+      <div class="grid grid-2">
+        <div class="card tech-row reveal"><div class="card-icon c-err"><i data-icon="code"></i></div><div><h3>HTML5, CSS3 &amp; JavaScript</h3><p>A framework-free, responsive interface with light and dark themes, a custom code editor and accessible controls.</p></div></div>
+        <div class="card tech-row reveal"><div class="card-icon c-ok"><i data-icon="terminal"></i></div><div><h3>Node.js backend</h3><p>Serves the site and provides the C++ execution API with request, time, memory and output limits.</p></div></div>
+        <div class="card tech-row reveal"><div class="card-icon c-info"><i data-icon="layers"></i></div><div><h3>WebAssembly sandboxes</h3><p>Pyodide (Python), CheerpJ (Java) and Clang/LLVM (C++) compiled to WebAssembly — programs have no access to your files, the network or the server.</p></div></div>
+        <div class="card tech-row reveal"><div class="card-icon c-warn"><i data-icon="target"></i></div><div><h3>Explanation engine</h3><p>Parses real errors from each language and combines a knowledge base of common errors with static analysis of your code.</p></div></div>
+      </div>
+    </section>
+
+    <!-- Purpose -->
+    <section class="section" aria-labelledby="purposeTitle">
+      <div class="callout ok reveal">
+        <i data-icon="cap"></i>
+        <div>
+          <h3 id="purposeTitle">Project purpose</h3>
+          <p>To make programming errors less frightening and more educational: show beginners what their program really does, and turn every error into a short lesson they can learn from.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="cta reveal">
+        <div><h2>Try it with your own code</h2><p>Run a program and see the result.</p></div>
+        <a class="btn" href="program.html"><i data-icon="arrow"></i>Start Programming</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Error Explanation Assistant</span>
+      <span><a href="index.html">Home</a> · <a href="program.html">Program</a></span>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <a href="index.html" data-nav="home"><i data-icon="home"></i>Home</a>
+    <a href="program.html" data-nav="program"><i data-icon="code"></i>Program</a>
+    <a href="about.html" data-nav="about"><i data-icon="info"></i>About</a>
+  </nav>
+
+  <script src="assets/js/common.js"></script>
+</body>
+</html>

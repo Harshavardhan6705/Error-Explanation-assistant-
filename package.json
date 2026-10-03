@@ -1,0 +1,20 @@
+{
+  "name": "error-explanation-assistant",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Error Explanation Assistant: run code and get beginner-friendly explanations of output and errors.",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch-path=server --watch-preserve-output server/server.js",
+    "start": "node server/server.js",
+    "test": "node server/test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@bjorn3/browser_wasi_shim": "^0.4.2",
+    "@yowasp/clang": "^22.0.0-git20542-10",
+    "pyodide": "^314.0.7"
+  }
+}

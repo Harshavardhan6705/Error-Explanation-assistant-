@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Program — Error Explanation Assistant</title>
+  <meta name="description" content="Write, run and understand your code. See the real output of your program, or a beginner-friendly explanation of its error.">
+  <meta name="theme-color" content="#0b0f17">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/img/icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script>try { var t = localStorage.getItem('eea-theme'); if (t) document.documentElement.setAttribute('data-theme', t); } catch (e) {}</script>
+</head>
+<body data-page="program">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="index.html" aria-label="Error Explanation Assistant — Home">
+        <span class="brand-mark"><i data-icon="sparkles"></i></span>
+        <span class="brand-name">Error Explanation Assistant</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="index.html" data-nav="home"><i data-icon="home"></i>Home</a>
+        <a href="program.html" data-nav="program"><i data-icon="code"></i>Program</a>
+        <a href="about.html" data-nav="about"><i data-icon="info"></i>About</a>
+      </nav>
+      <button type="button" class="icon-btn" data-theme-toggle aria-label="Toggle theme"></button>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="page-head">
+      <h1>Program</h1>
+      <p>Write, run, and understand your code.</p>
+    </section>
+
+    <div class="workspace">
+      <!-- Code editor -->
+      <section class="panel" aria-labelledby="editorTitle">
+        <div class="panel-head">
+          <h2 class="panel-title" id="editorTitle"><i data-icon="code"></i>Code Editor</h2>
+          <span class="file-chip" id="fileChip">main.py</span>
+        </div>
+
+        <div class="lang-bar">
+          <span class="lang-label" id="langLabel">Language</span>
+          <div class="lang-pills" id="langPills" role="radiogroup" aria-labelledby="langLabel"></div>
+        </div>
+
+        <div class="editor-toolbar">
+          <div class="example-wrap">
+            <button type="button" class="btn btn-sm" id="exampleBtn" aria-haspopup="true" aria-expanded="false" aria-controls="exampleMenu"><i data-icon="file"></i>Load example<i data-icon="chevron" class="caret-ic"></i></button>
+            <div class="menu" id="exampleMenu" role="menu" hidden>
+              <button type="button" role="menuitem" data-example="ok"><i data-icon="ok"></i><span>Working program<small>See real program output</small></span></button>
+              <button type="button" role="menuitem" data-example="error"><i data-icon="bug"></i><span>Program with an error<small>See how an error is explained</small></span></button>
+            </div>
+          </div>
+          <button type="button" class="btn btn-sm" id="uploadBtn"><i data-icon="upload"></i>Open file</button>
+          <input type="file" id="fileInput" hidden accept=".py,.pyw,.java,.cpp,.cc,.cxx,.c,.h,.hpp,.js,.mjs,.cjs,.jsx,.html,.htm,.css,.txt">
+          <span class="spacer"></span>
+          <button type="button" class="btn btn-ghost btn-sm" id="clearBtn"><i data-icon="trash"></i>Clear</button>
+        </div>
+
+        <div class="editor">
+          <div class="gutter" aria-hidden="true"><div class="gutter-inner" id="gutterInner"></div></div>
+          <div class="code-wrap">
+            <div class="line-bg" aria-hidden="true"><div class="line-bg-inner" id="lineBgInner"></div></div>
+            <textarea id="code" class="code-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"
+              wrap="off" aria-label="Code editor" aria-describedby="editorHelp"></textarea>
+          </div>
+        </div>
+        <p id="editorHelp" class="sr-only">Tab inserts indentation. Press Escape, then Tab, to move focus out of the editor. Press Control plus Enter to run.</p>
+
+        <details class="side-input" id="stdinBox">
+          <summary><i data-icon="terminal"></i><span>Program input <small>(stdin — for input(), Scanner, cin, prompt())</small></span><i data-icon="chevron" class="chev"></i></summary>
+          <textarea id="stdin" rows="3" spellcheck="false" placeholder="Type the values your program reads, one per line" aria-label="Program input"></textarea>
+        </details>
+        <details class="side-input" id="tplBox" hidden>
+          <summary><i data-icon="eye"></i><span>Preview HTML <small>(the page your CSS is applied to)</small></span><i data-icon="chevron" class="chev"></i></summary>
+          <textarea id="tplHtml" rows="6" spellcheck="false" aria-label="HTML used for the CSS preview"></textarea>
+        </details>
+
+        <div class="editor-foot">
+          <div class="editor-status" id="editorStatus" aria-live="off"></div>
+          <span class="hint-keys"><kbd>Ctrl</kbd> + <kbd>Enter</kbd></span>
+          <button type="button" class="btn btn-primary" id="runBtn"><i data-icon="play"></i>Run Program</button>
+        </div>
+      </section>
+
+      <!-- Output -->
+      <section class="panel results-panel" id="results" aria-labelledby="resultsTitle">
+        <div class="panel-head">
+          <h2 class="panel-title" id="resultsTitle"><i data-icon="terminal"></i><span id="resultsTitleText">Output</span></h2>
+          <span class="mini-badge"><i data-icon="shield"></i>Sandboxed</span>
+        </div>
+        <div class="results-body" id="resultsBody" aria-live="polite"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year">2026</span> Error Explanation Assistant</span>
+      <span>Java runs on <a href="https://cheerpj.com" target="_blank" rel="noopener noreferrer">CheerpJ</a> · Python on <a href="https://pyodide.org" target="_blank" rel="noopener noreferrer">Pyodide</a></span>
+    </div>
+  </footer>
+
+  <nav class="bottom-nav" aria-label="Main">
+    <a href="index.html" data-nav="home"><i data-icon="home"></i>Home</a>
+    <a href="program.html" data-nav="program"><i data-icon="code"></i>Program</a>
+    <a href="about.html" data-nav="about"><i data-icon="info"></i>About</a>
+  </nav>
+
+  <script src="assets/js/common.js"></script>
+  <script src="assets/js/engine/core.js"></script>
+  <script src="assets/js/engine/python.js"></script>
+  <script src="assets/js/engine/javascript.js"></script>
+  <script src="assets/js/engine/java.js"></script>
+  <script src="assets/js/engine/cpp.js"></script>
+  <script src="assets/js/engine/css.js"></script>
+  <script src="assets/js/engine/html.js"></script>
+  <script src="assets/js/examples.js"></script>
+  <script src="assets/js/runners/java-harness.js"></script>
+  <script src="assets/js/runtime.js"></script>
+  <script src="assets/js/explain.js"></script>
+  <script src="assets/js/program.js"></script>
+</body>
+</html>
