@@ -115,5 +115,5 @@ assets/vendor/javac/                      OpenJDK 8 compiler (tools.jar, GPLv2 +
 - Java uses language level 8 (no `var`, records or text blocks). Runtime exceptions in the
   browser JVM have no line numbers, so the most likely line is inferred.
 - C++ is compiled without exception support (`throw` is not available). Runtime traps such as
-  divide by zero are reported without a line number, so the likely line is inferred.
+  divide by zero are reported without a line number, so the likely line is inferred
 - Python has the standard library only (no `numpy`, `requests`, …).
