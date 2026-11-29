@@ -3,7 +3,7 @@
 Choose a language, write or upload a program, and press **Run Program**.
 
 - If the program runs successfully, you see its **real output**. If it prints nothing, the
-  page says *"Program executed successfully with no output."*
+  page says *"Program executed successfully with no output.--------------- "*
 - If it fails, you see the **real error** and a beginner-friendly explanation in eight parts:
   1. Error Type
   2. Error Message
