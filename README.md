@@ -1,6 +1,6 @@
 # Error Explanation Assistant
 
-Choose a language, write or upload a program, and press **Run Program---**.
+Choose a language, write or upload a program, and press **Run Program**.
 
 - If the program runs successfully, you see its **real output**. If it prints nothing, the
   page says *"Program executed successfully with no output."*
